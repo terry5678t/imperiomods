@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMPERIO MODS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:Arial;
+}
+
+/* LOGIN /
+#login{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+#login input{
+  padding:10px;
+  margin:5px;
+  border:none;
+}
+
+#login button{
+  padding:10px 20px;
+  background:red;
+  color:white;
+  border:none;
+}
+
+/ PANEL /
+#panel{display:none;}
+
+.titulo{
+  font-family:'Orbitron';
+  text-align:center;
+  padding:30px;
+  font-size:40px;
+}
+
+/ MENU /
+.menu{
+  text-align:center;
+}
+.menu button{
+  margin:5px;
+  padding:10px;
+}
+
+/ CARDS /
+.card{
+  background:#111;
+  border:1px solid red;
+  margin:20px;
+  padding:20px;
+}
+
+/ NOTIFICACION */
+#notif{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:red;
+  padding:15px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>IMPERIO LOGIN</h2>
+  <input type="text" placeholder="Usuario">
+  <input type="password" placeholder="Contraseña">
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<!-- PANEL -->
+<div id="panel">
+
+<div class="titulo">IMPERIO MODS 💀</div>
+
+<div class="menu">
+  <button onclick="mostrar('mods')">Mods</button>
+  <button onclick="mostrar('discord')">Discord</button>
+</div>
+
+<div id="mods" class="card">
+  <h3>MOD 1</h3>
+  <p>Descargas: <span id="count">120</span></p>
+  <button onclick="descargar()">Descargar</button>
+</div>
+
+<div id="discord" class="card" style="display:none;">
+  <a href="https://discord.gg/ZvrBNJP3y">Ir al Discord</a>
+</div>
+
+</div>
+
+<!-- NOTIFICACION -->
+<div id="notif">Descargando...</div>
+
+<audio id="click" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+// LOGIN FAKE
+function entrar(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("panel").style.display="block";
+}
+
+// CAMBIO SECCION
+function mostrar(id){
+  document.querySelectorAll(".card").forEach(c=>c.style.display="none");
+  document.getElementById(id).style.display="block";
+  document.getElementById("click").play();
+}
+
+// DESCARGA + CONTADOR
+function descargar(){
+  let c = document.getElementById("count");
+  c.textContent = parseInt(c.textContent)+1;
+
+  let notif = document.getElementById("notif");
+  notif.style.display="block";
+  setTimeout(()=>notif.style.display="none",2000);
+
+  document.getElementById("click").play();
+}
+</script>
+
+</body>
+</html>
